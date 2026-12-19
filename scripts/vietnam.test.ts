@@ -10,7 +10,7 @@ const names=['Hanoi','Hue','Da Nang','Hoi An','Ho Chi Minh City','Can Tho'];
 const country=countries.find(c=>c.code==='VN');assert(country);
 assert.deepEqual(country.cities.map(c=>c.name),names);
 assert.equal(regionOf(country),'asia');
-assert.deepEqual(countryPageLocales(country),['tr','en','es']);
+assert.deepEqual(countryPageLocales(country),['tr','en','es','ru','fr']);
 const titles=new Set<string>();let pages=0;
 for(const locale of ['tr','en','es'] as const){
  const hub=localizedHub('VN',locale);assert(hub?.complete);
@@ -20,7 +20,7 @@ for(const locale of ['tr','en','es'] as const){
  for(const city of country.cities){
   const result=localizedGuide('VN',city.name,locale);assert(result?.complete,`${locale}:${city.name}`);
   const guide=result.value;
-  assert.deepEqual(cityPageLocales(country,city.name),['tr','en','es']);
+  assert.deepEqual(cityPageLocales(country,city.name),['tr','en','es','ru','fr']);
   assert.equal(guide.placesKind,'sights','Sightseeing must not appear under restaurant cards');
   assert(!guide.sections.find(section=>section.id==='yeme-icme')?.subsections?.length);
   assert.equal(new Set(guide.sections.map(section=>section.id)).size,guide.sections.length);

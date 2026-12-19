@@ -1,0 +1,57 @@
+{
+  "name": "Wangoh — Guides de voyage",
+  "short_name": "Wangoh",
+  "description": "Des guides pour explorer les villes du monde entier, disponibles hors ligne après téléchargement.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "/fr",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0e1a",
+  "theme_color": "#0a0e1a",
+  "categories": [
+    "travel",
+    "navigation",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Roue des pays",
+      "short_name": "Roue",
+      "description": "Choisir un pays au hasard",
+      "url": "/fr?open=wheel"
+    },
+    {
+      "name": "Quiz",
+      "short_name": "Quiz",
+      "description": "Quiz de voyage et jeu des drapeaux",
+      "url": "/fr/tests"
+    }
+  ]
+}

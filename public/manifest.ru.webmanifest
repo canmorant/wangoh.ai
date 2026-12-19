@@ -1,0 +1,57 @@
+{
+  "name": "Wangoh — Путеводители",
+  "short_name": "Wangoh",
+  "description": "Путеводители по городам мира. Скачанные материалы доступны без интернета.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "/ru",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0e1a",
+  "theme_color": "#0a0e1a",
+  "categories": [
+    "travel",
+    "navigation",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Колесо стран",
+      "short_name": "Колесо",
+      "description": "Выбрать случайную страну",
+      "url": "/ru?open=wheel"
+    },
+    {
+      "name": "Тесты",
+      "short_name": "Тесты",
+      "description": "Тесты о путешествиях и игра с флагами",
+      "url": "/ru/tests"
+    }
+  ]
+}

@@ -6,6 +6,8 @@ import { OG_LOCALE, contentSeo, localizedUrl } from "@/i18n/seo";
 import { legalPageLocales, legalTextLocale } from "@/components/legal/locales";
 import ContactEn from "@/components/legal/en/Contact";
 import ContactEs from "@/components/legal/es/Contact";
+import ContactRu from "@/components/legal/ru/Contact";
+import ContactFr from "@/components/legal/fr/Contact";
 import JsonLd from "@/components/guide/JsonLd";
 import LegalPage, { LegalCallout, LegalSection } from "@/components/legal/LegalPage";
 import { SITE, absolute } from "@/lib/site";
@@ -49,7 +51,7 @@ export default async function ContactPage({ params }: Props) {
         data={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          name: { tr: "Wangoh İletişim", en: "Contact Wangoh", es: "Contacto con Wangoh" }[text],
+          name: { tr: "Wangoh İletişim", en: "Contact Wangoh", es: "Contacto con Wangoh", ru: "Связаться с Wangoh", fr: "Contacter Wangoh" }[text],
           url: localizedUrl("/iletisim", text),
           description,
           mainEntity: {
@@ -70,6 +72,10 @@ export default async function ContactPage({ params }: Props) {
         <ContactEn />
       ) : text === "es" ? (
         <ContactEs />
+      ) : text === "ru" ? (
+        <ContactRu />
+      ) : text === "fr" ? (
+        <ContactFr />
       ) : (
         <LegalPage
           eyebrow="Bize yazın"

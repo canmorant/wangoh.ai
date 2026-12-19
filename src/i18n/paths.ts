@@ -8,7 +8,7 @@ import { LOCALIZED_SLUGS, SLUG_LOCALES, type SlugLocale } from "./slugs.gen";
  * generateStaticParams, kodda yazılan href'ler): /fransa/paris,
  * /gezi-rehberleri. Türkçe sitede dışarıya görünen adres de bu.
  *
- * SLUG_LOCALES'teki dillerde (en, es) ziyaretçinin ve Google'ın gördüğü
+ * SLUG_LOCALES'teki dillerde (en, es, ru, fr) ziyaretçinin ve Google'ın gördüğü
  * adres o dilin kelimeleriyle: /en/france/paris, /en/travel-guides,
  * /es/francia/paris. Çeviri iki yönlü ve tamamen bu dosyada:
  *   localizePath  iç yol  → o dildeki yol   (bağlantılar, canonical, hreflang, sitemap)
@@ -22,14 +22,14 @@ import { LOCALIZED_SLUGS, SLUG_LOCALES, type SlugLocale } from "./slugs.gen";
 
 /** Kurumsal ve dizin sayfalarının adresleri. Anahtar: iç (Türkçe) parça. */
 const STATIC_SEGMENTS: Record<string, Record<SlugLocale, string>> = {
-  "gezi-rehberleri": { en: "travel-guides", es: "guias-de-viaje" },
-  hakkimizda: { en: "about", es: "sobre-nosotros" },
-  iletisim: { en: "contact", es: "contacto" },
-  "gizlilik-politikasi": { en: "privacy-policy", es: "politica-de-privacidad" },
-  "cerez-politikasi": { en: "cookie-policy", es: "politica-de-cookies" },
-  "kullanim-kosullari": { en: "terms-of-use", es: "condiciones-de-uso" },
-  mesafe: { en: "distance", es: "distancia" },
-  "haritada-bul": { en: "find-on-map", es: "encuentra-en-el-mapa" },
+  "gezi-rehberleri": { en: "travel-guides", es: "guias-de-viaje", ru: "putevoditeli", fr: "guides-de-voyage" },
+  hakkimizda: { en: "about", es: "sobre-nosotros", ru: "o-nas", fr: "a-propos" },
+  iletisim: { en: "contact", es: "contacto", ru: "kontakty", fr: "contact" },
+  "gizlilik-politikasi": { en: "privacy-policy", es: "politica-de-privacidad", ru: "politika-konfidencialnosti", fr: "confidentialite" },
+  "cerez-politikasi": { en: "cookie-policy", es: "politica-de-cookies", ru: "politika-cookie", fr: "cookies" },
+  "kullanim-kosullari": { en: "terms-of-use", es: "condiciones-de-uso", ru: "usloviya-ispolzovaniya", fr: "conditions-utilisation" },
+  mesafe: { en: "distance", es: "distancia", ru: "rasstoyanie", fr: "distance" },
+  "haritada-bul": { en: "find-on-map", es: "encuentra-en-el-mapa", ru: "naydi-na-karte", fr: "trouver-sur-la-carte" },
 };
 
 interface Maps {

@@ -17,7 +17,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { IntlMessageFormat } from "intl-messageformat";
 import { parse, TYPE, type MessageFormatElement } from "@formatjs/icu-messageformat-parser";
-import { LOCALES } from "../src/i18n/routing";
+import { LOCALES, PUBLISHED_LOCALES } from "../src/i18n/routing";
 import { collectSources } from "../src/content/i18n/sources";
 import { CLIENT_NAMESPACES } from "../src/i18n/clientMessages";
 
@@ -202,6 +202,9 @@ for (const locale of LOCALES) {
     ok(`${locale}: no empty content translations`, empty.length === 0, empty.slice(0, 3).map(([k]) => k).join(", "));
     const keySet = new Set(keys);
     const done = [...sources.values()].filter((src) => keySet.has(src.key)).length;
+    if (PUBLISHED_LOCALES.includes(locale)) {
+      ok(`${locale}: all published content has translations`, done === sources.size, `${sources.size - done} eksik`);
+    }
     console.log(`  info  ${locale}: içerik çevirisi ${done}/${sources.size}`);
   }
 }

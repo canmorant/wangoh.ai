@@ -4,7 +4,7 @@ import { defineRouting } from "next-intl/routing";
  * Çeviri altyapısı hazırlanan bütün diller (mesajlar, içerik çeviri belleği,
  * rehber şablonları). Hepsi yayında değil; bkz. PUBLISHED_LOCALES.
  */
-export const LOCALES = ["tr", "en", "de", "ru", "es", "fr"] as const;
+export const LOCALES = ["tr", "en", "es", "ru", "fr", "de"] as const;
 export type AppLocale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: AppLocale = "tr";
 
@@ -13,7 +13,7 @@ export const DEFAULT_LOCALE: AppLocale = "tr";
  * edilmeden canlıya çıkmıyor.
  *
  * Liste derlemede NEXT_PUBLIC_SITE_LOCALES ile gelir; varsayılanı
- * next.config.ts belirler (web: tr,en). Çevirisi biten bir dili önizlemek için
+ * next.config.ts belirler (web: tr,en,es,ru,fr). Çevirisi biten bir dili önizlemek için
  *   NEXT_PUBLIC_SITE_LOCALES=tr,en,de
  * verilir. Listede olmayan dillerin adresleri (/de/...) proxy'de geçici
  * (307) olarak Türkçe karşılığına yönleniyor; dil seçici tek dil kaldığında

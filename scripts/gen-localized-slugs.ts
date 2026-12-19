@@ -27,19 +27,29 @@ type Table = { countries: Record<string, string>; cities: Record<string, string>
 const next: Record<string, Table> = {};
 const added: string[] = [];
 
+// Rusça görünen adları Latin harfli, kalıcı adreslere dönüştür.
+const cyrillic = Object.fromEntries(
+  [..."абвгдеёжзийклмнопрстуфхцчшщъыьэюя"].map((letter, i) => [
+    letter, "a b v g d e yo zh z i y k l m n o p r s t u f kh ts ch sh shch  y  e yu ya".split(" ")[i],
+  ])
+);
+function localizedSlug(name: string, locale: string) {
+  return slugify(locale === "ru" ? name.replace(/[а-яё]/gi, (ch) => cyrillic[ch.toLowerCase()]) : name);
+}
+
 for (const locale of SLUG_LOCALES) {
   const current = (LOCALIZED_SLUGS as Record<string, Table>)[locale] ?? { countries: {}, cities: {} };
   const table: Table = { countries: { ...current.countries }, cities: { ...current.cities } };
   for (const country of allCountries) {
     const tr = countrySlug(country);
-    const local = slugify(countryName(country.code, locale, country.name));
+    const local = localizedSlug(countryName(country.code, locale, country.name), locale);
     if (!(tr in table.countries) && local && local !== tr) {
       table.countries[tr] = local;
       added.push(`${locale} ${tr} → ${local}`);
     }
     for (const city of country.cities) {
       const key = `${tr}/${citySlug(city)}`;
-      const localCity = slugify(placeName(city.name, locale));
+      const localCity = localizedSlug(placeName(city.name, locale), locale);
       if (!(key in table.cities) && localCity && localCity !== citySlug(city)) {
         table.cities[key] = localCity;
         added.push(`${locale} ${key} → ${localCity}`);

@@ -6,6 +6,8 @@ import { contentSeo, INDEXABLE_ROBOTS } from "@/i18n/seo";
 import { legalPageLocales, legalTextLocale } from "@/components/legal/locales";
 import TermsEn from "@/components/legal/en/Terms";
 import TermsEs from "@/components/legal/es/Terms";
+import TermsRu from "@/components/legal/ru/Terms";
+import TermsFr from "@/components/legal/fr/Terms";
 import LegalPage, { LegalCallout, LegalSection } from "@/components/legal/LegalPage";
 import { SITE } from "@/lib/site";
 
@@ -31,6 +33,8 @@ export default async function TermsPage({ params }: Props) {
   const text = legalTextLocale(locale);
   if (text === "en") return <TermsEn />;
   if (text === "es") return <TermsEs />;
+  if (text === "ru") return <TermsRu />;
+  if (text === "fr") return <TermsFr />;
   return (
     <LegalPage
       eyebrow="Site kullanım esasları"

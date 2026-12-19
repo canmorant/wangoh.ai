@@ -46,8 +46,8 @@ export async function generateMetadata({ params }: Omit<Props, "children">): Pro
     manifest:
       locale === "tr"
         ? "/manifest.webmanifest"
-        : locale === "es"
-          ? "/manifest.es.webmanifest"
+        : locale === "es" || locale === "ru" || locale === "fr"
+          ? `/manifest.${locale}.webmanifest`
           : "/manifest.en.webmanifest",
     applicationName: SITE.name,
     appleWebApp: {

@@ -6,6 +6,8 @@ import { contentSeo, INDEXABLE_ROBOTS } from "@/i18n/seo";
 import { legalPageLocales, legalTextLocale } from "@/components/legal/locales";
 import CookiesEn from "@/components/legal/en/Cookies";
 import CookiesEs from "@/components/legal/es/Cookies";
+import CookiesRu from "@/components/legal/ru/Cookies";
+import CookiesFr from "@/components/legal/fr/Cookies";
 import LegalPage, { LegalCallout, LegalSection } from "@/components/legal/LegalPage";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -30,6 +32,8 @@ export default async function CookiePolicyPage({ params }: Props) {
   const text = legalTextLocale(locale);
   if (text === "en") return <CookiesEn />;
   if (text === "es") return <CookiesEs />;
+  if (text === "ru") return <CookiesRu />;
+  if (text === "fr") return <CookiesFr />;
   return (
     <LegalPage
       eyebrow="Tarayıcı depolaması ve tercihler"

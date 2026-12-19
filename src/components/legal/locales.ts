@@ -1,7 +1,7 @@
 import { routing, type AppLocale } from "@/i18n/routing";
 
-/** Kurumsal ve yasal metinlerin elle çevrildiği diller. */
-const LEGAL_TEXT_LOCALES = ["tr", "en", "es"] as const satisfies readonly AppLocale[];
+/** Kurumsal ve yasal metinlerin çevrildiği diller. */
+const LEGAL_TEXT_LOCALES = ["tr", "en", "es", "ru", "fr"] as const satisfies readonly AppLocale[];
 
 export type LegalTextLocale = (typeof LEGAL_TEXT_LOCALES)[number];
 

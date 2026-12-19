@@ -1,5 +1,5 @@
 /** New editorial destinations: native content, route coverage and factual separation.
- * Run: NEXT_PUBLIC_SITE_LOCALES=tr,en,es npx tsx scripts/new-destinations.test.ts
+ * Run: NEXT_PUBLIC_SITE_LOCALES=tr,en,es,ru,fr npx tsx scripts/new-destinations.test.ts
  */
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
@@ -19,7 +19,7 @@ const wordCounts:Record<string,number[]>={tr:[],en:[],es:[]};
 for(const [code,names] of Object.entries(expected)){
  const country=countries.find(c=>c.code===code);assert(country,code);
  assert.deepEqual(country.cities.map(c=>c.name),names,`${code}: requested places`);
- assert.deepEqual(countryPageLocales(country),['tr','en','es'],`${code}: published languages`);
+ assert.deepEqual(countryPageLocales(country),['tr','en','es','ru','fr'],`${code}: published languages`);
  assert(regionOf(country));
  for(const locale of ['tr','en','es'] as const){
   const hub=localizedHub(code,locale);assert(hub?.complete,`${code}/${locale}: complete hub`);
@@ -34,7 +34,7 @@ for(const [code,names] of Object.entries(expected)){
    const result=localizedGuide(code,city.name,locale);assert(result?.complete,`${code}:${city.name}/${locale}`);
    const guide=result.value;
    assert.equal(GUIDES.filter(g=>g.countryCode===code&&g.city===city.name).length,1);
-   assert.deepEqual(cityPageLocales(country,city.name),['tr','en','es']);
+   assert.deepEqual(cityPageLocales(country,city.name),['tr','en','es','ru','fr']);
    assert.equal(guide.placesKind,'sights');assert(guide.places?.length===3);
    const food=guide.sections.find(s=>s.id==='yeme-icme');assert(food);assert(!food.subsections?.length,'Sightseeing cards must not appear as restaurants');
    assert(guide.sections.length===8&&guide.itinerary&&guide.itinerary.length>=2&&[3,4].includes(guide.faqs.length));

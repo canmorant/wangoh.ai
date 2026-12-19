@@ -6,6 +6,8 @@ import { OG_LOCALE, contentSeo, localizedUrl } from "@/i18n/seo";
 import { legalPageLocales, legalTextLocale } from "@/components/legal/locales";
 import AboutEn from "@/components/legal/en/About";
 import AboutEs from "@/components/legal/es/About";
+import AboutRu from "@/components/legal/ru/About";
+import AboutFr from "@/components/legal/fr/About";
 import JsonLd from "@/components/guide/JsonLd";
 import LegalPage, { LegalCallout, LegalSection } from "@/components/legal/LegalPage";
 import { SITE, absolute } from "@/lib/site";
@@ -49,7 +51,7 @@ export default async function AboutPage({ params }: Props) {
         data={{
           "@context": "https://schema.org",
           "@type": "AboutPage",
-          name: { tr: "Wangoh Hakkında", en: "About Wangoh", es: "Sobre Wangoh" }[text],
+          name: { tr: "Wangoh Hakkında", en: "About Wangoh", es: "Sobre Wangoh", ru: "О Wangoh", fr: "À propos de Wangoh" }[text],
           url: localizedUrl("/hakkimizda", text),
           description,
           isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url },
@@ -65,6 +67,10 @@ export default async function AboutPage({ params }: Props) {
         <AboutEn />
       ) : text === "es" ? (
         <AboutEs />
+      ) : text === "ru" ? (
+        <AboutRu />
+      ) : text === "fr" ? (
+        <AboutFr />
       ) : (
         <LegalPage
           eyebrow="Bağımsız seyahat yayını"

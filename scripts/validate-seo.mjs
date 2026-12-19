@@ -58,6 +58,28 @@ assert(urls.length > 0, "sitemap boş");
 assert.equal(new Set(urls).size, urls.length, "Sitemap yinelenen URL içeriyor");
 const inSitemap = new Set(urls);
 
+// Yalnızca JSON uçları kapalı kalmalı. Yeni tarama engellerini ayrıca incele.
+const blocked = [...robots.matchAll(/^Disallow:[ \t]*([^#\r\n]*)/gim)].map((m) => m[1].trim()).filter(Boolean);
+assert.deepEqual(blocked, ["/api/"], "robots.txt tarama engelleri değişti");
+
+for (const url of urls) {
+  const { pathname, search, hash } = new URL(url);
+  assert(!blocked.some((prefix) => pathname.startsWith(prefix)), `Engelli sitemap adresi: ${url}`);
+  assert(!search && !hash, `Sitemap'te yalnızca temiz sayfa adresleri olmalı: ${url}`);
+}
+
+// Menü kısayolları ayrı sayfa değildir. Her biri kendi dilinin ana sayfasını göstermeli.
+for (const path of ["/", "/en", "/es", "/ru", "/fr"]) {
+  if (!inSitemap.has(norm(canonical + path))) continue;
+  for (const action of ["club", "wheel"]) {
+    const shortcut = `${path}?open=${action}`;
+    const { status, html } = await get(shortcut);
+    assert.equal(status, 200, shortcut);
+    const target = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    assert.equal(norm(target), norm(canonical + path), shortcut);
+  }
+}
+
 const pages = await pool(urls, 12, async (url) => {
   assert.equal(new URL(url).origin, canonical, `Sitemap'te yabancı köken: ${url}`);
   const path = new URL(url).pathname;
@@ -138,7 +160,7 @@ for (const [path, response] of linkResults) {
 }
 
 // Rehber dizinleri her şehre JavaScript olmadan bağlanıyor.
-const directories = pages.filter((p) => /^\/(?:[a-z]{2}\/)?(gezi-rehberleri|travel-guides|guias-de-viaje)$/.test(p.path));
+const directories = pages.filter((p) => /^\/(?:[a-z]{2}\/)?(gezi-rehberleri|travel-guides|guias-de-viaje|putevoditeli|guides-de-voyage)$/.test(p.path));
 assert(directories.length > 0, "Rehber dizini sitemap'te yok");
 const cityRoutes = new Set(
   pages.filter((p) => p.html.includes('"@type":"TouristDestination"') && p.html.includes('"@type":"Article"')).map((p) => p.path)

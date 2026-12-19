@@ -6,6 +6,8 @@ import { contentSeo, INDEXABLE_ROBOTS } from "@/i18n/seo";
 import { legalPageLocales, legalTextLocale } from "@/components/legal/locales";
 import PrivacyEn from "@/components/legal/en/Privacy";
 import PrivacyEs from "@/components/legal/es/Privacy";
+import PrivacyRu from "@/components/legal/ru/Privacy";
+import PrivacyFr from "@/components/legal/fr/Privacy";
 import LegalPage, { LegalCallout, LegalSection } from "@/components/legal/LegalPage";
 import { SITE } from "@/lib/site";
 
@@ -31,6 +33,8 @@ export default async function PrivacyPage({ params }: Props) {
   const text = legalTextLocale(locale);
   if (text === "en") return <PrivacyEn />;
   if (text === "es") return <PrivacyEs />;
+  if (text === "ru") return <PrivacyRu />;
+  if (text === "fr") return <PrivacyFr />;
   return (
     <LegalPage
       eyebrow="Kişisel verilerin korunması"

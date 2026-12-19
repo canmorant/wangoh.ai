@@ -39,7 +39,7 @@ const appBuild = isApp
     })()
   : "";
 
-const siteLocales = process.env.NEXT_PUBLIC_SITE_LOCALES ?? (isApp ? "tr" : "tr,en,es");
+const siteLocales = process.env.NEXT_PUBLIC_SITE_LOCALES ?? (isApp ? "tr" : "tr,en,es,ru,fr");
 
 const nextConfig: NextConfig = {
   env: {
