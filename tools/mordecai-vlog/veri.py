@@ -7,7 +7,7 @@ W=[]
 for i,x in enumerate(L):
     o=f'ses/p{i:02d}.wav'
     if not os.path.exists(o) or os.path.getmtime(o)<os.path.getmtime(f'ses/{i:02d}.wav'):
-        subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'ses/{i:02d}.wav','-af','rubberband=pitch=0.925:tempo=1.05:formant=preserved,highpass=f=75,equalizer=f=3000:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2',"-ar",str(SR),"-ac","1",o],check=True)
+        subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'ses/{i:02d}.wav','-af','atempo=1.04,highpass=f=70,acompressor=threshold=-20dB:ratio=2.2:attack=10:release=140:makeup=1.5',"-ar",str(SR),"-ac","1",o],check=True)
     y,_=librosa.load(o,sr=SR); y,_=librosa.effects.trim(y,top_db=34); r=np.sqrt(np.mean(y[np.abs(y)>.02]**2)); W.append(np.clip(y*(.14/r),-.97,.97))
 t=.25;lines=[];scenes=[];prev=None
 for i,(x,y) in enumerate(zip(L,W)):
