@@ -11,7 +11,7 @@ POL={(9,1):('louv11',"Louvre'dayım!",1),(12,1):('notr6','Notre-Dame karşımda!
 MID='Film: Midsummer in Paris'
 
 K=json.load(open('kat.json'));CRED={};INFO={}
-MK='Video: Midsummer in Paris / CC BY 3.0'
+MK='Video: Eric Kane / CC BY 3.0'
 def temiz(a):
     a=re.sub(r'\s+',' ',a).split(' on Flickr')[0];return re.sub(r'\(.*|https?\S+| from .*','',a).strip()[:34]
 S=json.load(open('sec.json'))   # ad -> kat anahtarı (vosg, gal, ver, ver2, gar, cdg)
