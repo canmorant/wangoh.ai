@@ -16,3 +16,7 @@ Açıklamaya fotoğrafçı adlarını ve "seslendirme yapay zekâ" notunu koy.
 ## Dikey (Reels, TikTok, Facebook)
 
 `buyuk.py` fotoğrafları `fotob/` içine büyük indirir, `dikey_x.py` kırpma odağıdır. `python veri.py dikey` (tam) ve `python veri.py dikey kisa` (3 dakikanın altı), sonra `dikey.sh`. Düzen `dikey.html`; yazılar uygulama düğmelerinin dışında durur.
+
+## Paris bölümü (`paris/`)
+
+`uret.py` ses → `topla.py`/`ind2.py`/`klip.py` görseller → `veri.py [dikey]` zaman çizelgesi → `yap.py` sayfalar → `hepsi.sh d|y` video. `harita.py` özgün şematik haritayı, `kart.cjs` dört paylaşım grafiğini üretir. Üst klasördeki ortak dosyaları (`vlog.html`, `dikey.html`, `muzik.py`, `kare.cjs`) kullanır; görsel ve ses dosyaları depoda değildir.
