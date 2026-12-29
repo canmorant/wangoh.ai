@@ -12,3 +12,7 @@ Tokyo örneği bu klasörde; video ve fotoğraflar depoda değil.
 5. Klasörde `python3 -m http.server 8123`, sonra `son.sh` (zaman çizelgesi, 4 parça çizim, ses).
 
 Açıklamaya fotoğrafçı adlarını ve "seslendirme yapay zekâ" notunu koy.
+
+## Dikey (Reels, TikTok, Facebook)
+
+`buyuk.py` fotoğrafları `fotob/` içine büyük indirir, `dikey_x.py` kırpma odağıdır. `python veri.py dikey` (tam) ve `python veri.py dikey kisa` (3 dakikanın altı), sonra `dikey.sh`. Düzen `dikey.html`; yazılar uygulama düğmelerinin dışında durur.
