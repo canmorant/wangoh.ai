@@ -28,6 +28,7 @@ for src,out,dk in (('../v/vlog.html','paris-y.html',0),('../v/dikey.html','paris
     r("vis($('fl'),(s.i&&f)*.75)","vis($('fl'),Math.max((s.i&&f)*.75,k=='eyfel'&&t>=D.eyfel?1-P(t,D.eyfel,D.eyfel+.4):0,D.foto.some(x=>t>=x&&t<x+.3)?.8*(1-P(t,...(q=>[q,q+.3])(D.foto.find(x=>t>=x&&t<x+.3)))):0))")
     r("T&&t>=sc.a?eo(P(st,.25,.65))","T&&t>=(k=='eyfel'?D.eyfel:sc.a)?eo(P(st,.25,.65))")
     r('vis($(\'title\'),to)','vis($(\'title\'),D.shots.some(x=>x.pol&&t>=x.a-.05&&t<x.b)?0:to)')
+    r('ent=bk(P(st,.05,.5));','ent=(e=>e>1?1+(e-1)*.12:e)(bk(P(st,.05,.5)));')
     # grafikler + geçiş paneli
     W,H=(1080,1920) if dk else (1920,1080)
     g=f"""
